@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="CINVERSE - Discover movies, explore stories, and find your next cinematic obsession."
+    />
+    <title>CINVERSE | Discover Cinema</title>
+
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/sidebar.css" />
+    <link rel="stylesheet" href="./css/hero.css" />
+    <link rel="stylesheet" href="./css/search.css" />
+    <link rel="stylesheet" href="./css/sections.css" />
+    <link rel="stylesheet" href="./css/cards.css" />
+    <link rel="stylesheet" href="./css/gallery.css" />
+    <link rel="stylesheet" href="./css/surprise.css" />
+    <link rel="stylesheet" href="./css/footer.css" />
+    <link rel="stylesheet" href="./css/details.css" />
+    <link rel="stylesheet" href="./css/movies.css" />
+    <link rel="stylesheet" href="./css/profile.css" />
+    <link rel="stylesheet" href="./css/dropdown.css" />
+    <link rel="stylesheet" href="./css/responsive.css" />
+    <link rel="icon" type="image/svg+xml" href="cinverse-icon.svg" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.2.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="app">
+      <!-- =========================
+           SIDEBAR
+      ========================== -->
+      <aside class="sidebar">
+        <a href="#heroSlider" class="sidebar-logo">
+          <img
+            src="./assets/images/cinverse-logo-transparent.svg"
+            alt="CINVERSE"
+            height="60"
+          />
+        </a>
+
+        <nav class="side-nav">
+          <div class="nav-group">
+            <a href="#heroSlider" class="side-link active">
+              <i class="fa-solid fa-house"></i>
+              Home
+            </a>
+            <a href="#genres" class="side-link" id="exploreLink">
+              <i class="fa-solid fa-compass"></i>
+              Explore
+            </a>
+            <a href="#trending" class="side-link" id="trendingLink">
+              <i class="fa-solid fa-fire"></i>
+              Trending
+            </a>
+          </div>
+
+          <div class="nav-group">
+            <a href="#" class="side-link" id="moviesLink">
+              <i class="fa-solid fa-clapperboard"></i>
+              Movies
+            </a>
+            <a href="#" class="side-link" id="seriesLink">
+              <i class="fa-solid fa-tv"></i>
+              Series
+            </a>
+          </div>
+
+          <div class="nav-group">
+            <a href="#surprise" class="side-link">
+              <i class="fa-solid fa-camera-retro"></i>
+              Surprise me / Gallery
+            </a>
+            <a href="#" class="side-link">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              CineMatch
+            </a>
+          </div>
+
+          <div class="nav-group">
+            <a href="#" class="side-link" id="profileLink">
+              <i class="fa-regular fa-user"></i>
+              Profile
+            </a>
+            <a href="#" class="side-link">
+              <i class="fa-solid fa-gear"></i>
+              Setting
+            </a>
+          </div>
+        </nav>
+        <!-- <div class="recent">
+          <div class="recent-text">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <h4>recent watch</h4>
+          </div>
+          <ul class="recent-list" id="recentList"></ul>
+        </div> -->
+      </aside>
+
+      <!-- =========================
+           CONTENT (scrolls)
+      ========================== -->
+      <div class="content" id="content">
+        <main>
+          <div class="top-header">
+            <button class="search-btn" id="searchButton">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              Search
+            </button>
+            <div class="notif">
+              <i class="fa-solid fa-bell"></i>
+            </div>
+          </div>
+
+          <!-- SEARCH OVERLAY -->
+          <div class="search-overlay" id="searchOverlay">
+            <div class="search-box">
+              <button
+                class="close-search"
+                id="closeSearch"
+                aria-label="Close search"
+              >
+                ×
+              </button>
+              <p class="search-label">SEARCH CINVERSE</p>
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="Search for a movie or TV show..."
+              />
+              <p class="search-hint" id="searchHint">
+                Start typing to discover something new.
+              </p>
+              <div class="search-results" id="searchResults"></div>
+            </div>
+          </div>
+
+          <section class="profile-view" id="profileSection">
+            <div class="profile-header">
+              <button
+                class="btn btn-secondary btn-fac"
+                id="profileBack"
+                type="button"
+              >
+                ←
+              </button>
+              <img
+                class="profile-avatar"
+                src="./assets/images/profile.jpg"
+                alt=""
+              />
+              <div class="profile-info">
+                <h3 id="profileName">reyhaneh</h3>
+                <p id="profileEmail">reyhaneh@example.com</p>
+              </div>
+              <button
+                class="btn btn-primary profile-auth"
+                id="authBtn"
+                type="button"
+              >
+                Sign out
+              </button>
+            </div>
+
+            <div class="profile-toolbar">
+              <div class="profile-tabs">
+                <button
+                  class="profile-tab active"
+                  data-tab="watch"
+                  type="button"
+                >
+                  Watchlist
+                </button>
+                <button class="profile-tab" data-tab="favs" type="button">
+                  Favorites
+                </button>
+                <button class="profile-tab" data-tab="recent" type="button">
+                  Recent
+                </button>
+              </div>
+              <div class="profile-actions">
+                <button
+                  class="btn btn-secondary btn-fac clear-btn is-hidden"
+                  id="clearRecent"
+                  type="button"
+                >
+                  Clear
+                </button>
+                <button
+                  class="btn btn-secondary btn-fac clear-btn"
+                  id="seeAll"
+                  type="button"
+                >
+                  See all
+                </button>
+              </div>
+            </div>
+
+            <div class="profile-row" id="profileList"></div>
+          </section>
+
+          <section class="movies-view" id="moviesView">
+            <div class="fav-head">
+              <button
+                class="btn btn-secondary btn-fac"
+                id="moviesBack"
+                type="button"
+              >
+                ← Back
+              </button>
+              <h2>Movies</h2>
+              <select class="sort-select" id="moviesSort">
+                <option value="popularity.desc">Most Popular</option>
+                <option value="vote_average.desc">Top Rated</option>
+                <option value="primary_release_date.desc">Newest</option>
+              </select>
+              <select class="sort-select" id="moviesCountry">
+                <option value="">All Countries</option>
+                <option value="US">USA</option>
+                <option value="GB">UK</option>
+                <option value="FR">France</option>
+                <option value="DE">Germany</option>
+                <option value="IT">Italy</option>
+                <option value="ES">Spain</option>
+                <option value="IN">India</option>
+                <option value="JP">Japan</option>
+                <option value="KR">South Korea</option>
+                <option value="CN">China</option>
+                <option value="IR">Iran</option>
+                <option value="TR">Turkey</option>
+              </select>
+            </div>
+
+            <div class="ctg movies-ctg">
+              <button
+                class="genre-arrow"
+                id="mgPrev"
+                aria-label="Previous genres"
+              >
+                ‹
+              </button>
+              <div class="genre-list" id="moviesGenres"></div>
+              <button class="genre-arrow" id="mgNext" aria-label="Next genres">
+                ›
+              </button>
+            </div>
+
+            <div class="movie-grid" id="moviesGrid"></div>
+          </section>
+          <section class="movies-view" id="seriesView">
+            <div class="fav-head">
+              <button
+                class="btn btn-secondary btn-fac"
+                id="seriesBack"
+                type="button"
+              >
+                ← Back
+              </button>
+              <h2>Series</h2>
+              <select class="sort-select" id="seriesSort">
+                <option value="popularity.desc">Most Popular</option>
+                <option value="vote_average.desc">Top Rated</option>
+                <option value="first_air_date.desc">Newest</option>
+              </select>
+              <select class="sort-select" id="seriesCountry">
+                <option value="">All Countries</option>
+                <option value="US">USA</option>
+                <option value="GB">UK</option>
+                <option value="FR">France</option>
+                <option value="JP">Japan</option>
+                <option value="KR">South Korea</option>
+                <option value="IR">Iran</option>
+                <option value="TR">Turkey</option>
+              </select>
+            </div>
+
+            <div class="ctg movies-ctg">
+              <button
+                class="genre-arrow"
+                id="sgPrev"
+                aria-label="Previous genres"
+              >
+                ‹
+              </button>
+              <div class="genre-list" id="seriesGenres"></div>
+              <button class="genre-arrow" id="sgNext" aria-label="Next genres">
+                ›
+              </button>
+            </div>
+
+            <div class="movie-grid" id="seriesGrid"></div>
+          </section>
+
+          <section class="movies-view" id="trendingView">
+            <div class="fav-head">
+              <button
+                class="btn btn-secondary btn-fac"
+                id="trendingBack"
+                type="button"
+              >
+                ← Back
+              </button>
+              <h2>Trending Now</h2>
+            </div>
+            <div class="ctg movies-ctg">
+              <button
+                class="genre-arrow"
+                id="tgPrev"
+                aria-label="Previous genres"
+              >
+                ‹
+              </button>
+              <div class="genre-list" id="trendingGenres"></div>
+              <button class="genre-arrow" id="tgNext" aria-label="Next genres">
+                ›
+              </button>
+            </div>
+            <div class="movie-grid" id="trendingGrid"></div>
+          </section>
+
+          <section class="movies-view" id="categoriesView">
+            <div class="fav-head">
+              <button
+                class="btn btn-secondary btn-fac"
+                id="categoriesBack"
+                type="button"
+              >
+                ← Back
+              </button>
+              <h2>Categories</h2>
+            </div>
+            <div class="ctg movies-ctg">
+              <button
+                class="genre-arrow"
+                id="cgPrev"
+                aria-label="Previous genres"
+              >
+                ‹
+              </button>
+              <div class="genre-list" id="categoriesGenres"></div>
+              <button class="genre-arrow" id="cgNext" aria-label="Next genres">
+                ›
+              </button>
+            </div>
+            <div class="movie-grid" id="categoriesGrid"></div>
+          </section>
+
+          <!-- HERO -->
+          <section class="hero-slider" id="heroSlider">
+            <div class="hero-bg" id="heroBg"></div>
+
+            <div class="hero">
+              <div class="hero-content">
+                <p class="eyebrow">NOW IN CINEMAS</p>
+                <h1 class="hero-title" id="heroTitle">Loading...</h1>
+                <div class="movie-meta hero-meta" id="heroMeta"></div>
+                <p class="hero-description" id="heroDesc"></p>
+
+                <div class="hero-actions">
+                  <a href="#genres" class="btn btn-primary">Explore Films</a>
+                  <a href="#trending" class="btn btn-secondary"
+                    >View Collection</a
+                  >
+                </div>
+              </div>
+
+              <div class="featured-movie">
+                <div class="movie-poster">
+                  <img id="heroPoster" alt="" />
+                </div>
+
+                <div class="hero-controls">
+                  <button
+                    class="hero-arrow"
+                    id="heroPrev"
+                    aria-label="Previous"
+                  >
+                    ‹
+                  </button>
+                  <div class="hero-dots" id="heroDots"></div>
+                  <button class="hero-arrow" id="heroNext" aria-label="Next">
+                    ›
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- CATEGORIES -->
+          <section class="movies-section" id="genres">
+            <div class="section-heading">
+              <div>
+                <p class="section-label">BROWSE BY GENRE</p>
+                <h2>Categories</h2>
+              </div>
+            </div>
+
+            <div class="ctg">
+              <button
+                class="genre-arrow"
+                id="genrePrev"
+                aria-label="Previous genres"
+              >
+                ‹
+              </button>
+              <div class="genre-list" id="genreList"></div>
+              <button
+                class="genre-arrow"
+                id="genreNext"
+                aria-label="Next genres"
+              >
+                ›
+              </button>
+            </div>
+            <div class="genre">
+              <div class="movie-grid" id="genreGrid"></div>
+              <div class="genre-more">
+                <a class="more-btn" id="categoriesMore" href="#categories">
+                  <i class="fa-solid fa-ellipsis"></i>
+                  more
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- TRENDING -->
+          <section class="movies-section" id="trending">
+            <div class="section-heading">
+              <div>
+                <p class="section-label">WHAT'S HOT</p>
+                <h2>Trending Now</h2>
+              </div>
+            </div>
+            <div class="genre">
+              <div class="movie-grid" id="movieGrid"></div>
+              <div class="genre-more">
+                <a class="more-btn" id="trendingMore" href="#trending-all">
+                  <i class="fa-solid fa-ellipsis"></i>
+                  more
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- SURPRISE ME -->
+          <section class="surprise-gallery">
+            <div class="gallery">
+              <div class="gallery-bg" id="gallery-bg"></div>
+              <div class="glr">
+                <div class="gallery-details">
+                  <h3 id="galleryTitle">Loading...</h3>
+                  <p id="galleryDate"></p>
+                </div>
+                <div class="gallery-btn">
+                  <button class="btn-gallery" id="galleryBtn" type="button">
+                    view this movie
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- SURPRISE ME -->
+            <div class="random-movie" id="surprise">
+              <div class="surprise-intro" id="surpriseIntro">
+                <p class="section-label">FIND SOMETHING GREAT</p>
+                <h2>SURPRISE ME</h2>
+                <button class="btn btn-primary" id="randomBtn" type="button">
+                  START
+                </button>
+              </div>
+
+              <div class="bubbles" id="bubbles"></div>
+              <div id="randomResult"></div>
+            </div>
+          </section>
+        </main>
+        <footer class="footer">
+          <div class="footer-brand">
+            <div class="footer-logo">CINVERSE</div>
+            <p>A cinematic universe for curious minds.</p>
+          </div>
+
+          <nav class="footer-links">
+            <a href="#heroSlider">Home</a>
+            <a href="#genres">Explore</a>
+            <a href="#trending">Trending</a>
+            <a href="#surprise">Surprise Me</a>
+          </nav>
+
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram"
+              ><i class="fa-brands fa-instagram"></i
+            ></a>
+            <a href="#" aria-label="X"
+              ><i class="fa-brands fa-x-twitter"></i
+            ></a>
+            <a href="#" aria-label="GitHub"
+              ><i class="fa-brands fa-github"></i
+            ></a>
+          </div>
+
+          <div class="footer-bottom">
+            <span>© 2026 CINVERSE</span>
+            <span>Movie data provided by TMDB</span>
+          </div>
+        </footer>
+      </div>
+
+      <aside class="details" id="details">
+        <div class="details-inner" id="detailsInner"></div>
+      </aside>
+    </div>
+
+    <script src="./js/api.js"></script>
+    <script src="./js/dom.js"></script>
+    <script src="./js/helpers.js"></script>
+    <script src="./js/sidebar.js"></script>
+    <script src="./js/search.js"></script>
+    <script src="./js/cards.js"></script>
+    <script src="./js/hero.js"></script>
+    <script src="./js/live-search.js"></script>
+    <script src="./js/genres.js"></script>
+    <script src="./js/surprise.js"></script>
+    <script src="./js/gallery.js"></script>
+    <script src="./js/details.js"></script>
+    <script src="./js/movies.js"></script>
+    <script src="./js/series.js"></script>
+    <script src="./js/storage.js"></script>
+    <script src="./js/profile.js"></script>
+    <script src="./js/dropdown.js"></script>
+    <script src="./js/trending-view.js"></script>
+    <script src="./js/category-view.js"></script>
+    <script src="./js/recent-watch.js"></script>
+    <script src="./js/init.js"></script>
+    <div id="stars"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+
+    <script>
+      tsParticles.load("stars", {
+        fullScreen: {
+          enable: false,
+        },
+
+        particles: {
+          number: {
+            value: 300,
+            density: {
+              enable: true,
+            },
+          },
+
+          color: {
+            value: ["#d77a45", "#cbd5e1"],
+          },
+
+          shape: {
+            type: "circle",
+          },
+
+          opacity: {
+            value: {
+              min: 0.1,
+              max: 0.6,
+            },
+            animation: {
+              enable: true,
+              speed: 0.5,
+              minimumValue: 0.2,
+            },
+          },
+
+          size: {
+            value: {
+              min: 1,
+              max: 1.5,
+            },
+          },
+
+          move: {
+            enable: true,
+            speed: 0.9,
+            direction: "none",
+            random: true,
+            straight: false,
+            outModes: {
+              default: "out",
+            },
+          },
+        },
+
+        detectRetina: true,
+      });
+    </script>
+  </body>
+</html>
