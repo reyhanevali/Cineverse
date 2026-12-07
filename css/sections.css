@@ -1,0 +1,76 @@
+/* ===== SECTIONS ===== */
+.movies-section {
+  width: 90%;
+  max-width: var(--max-width);
+  margin: 90px auto;
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 35px;
+}
+
+.section-label {
+  margin-bottom: 8px;
+  color: var(--accent-light);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.section-heading h2 {
+  font-size: 40px;
+  letter-spacing: -1px;
+}
+
+/* genres carousel */
+.ctg {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.genre-list {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.genre-list::-webkit-scrollbar {
+  display: none;
+}
+
+.genre-chip {
+  flex: 0 0 calc((100% - 80px) / 8);
+  /* width: 4rem; */
+  height: 3rem;
+  padding: 5px 1rem;
+  border: 1px solid #ffffff20;
+  border-radius: 70px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.genre-chip:hover {
+  color: var(--text);
+  border-color: #ffffff40;
+}
+.genre-chip.active {
+  background: rgba(185, 160, 175, 0.89);
+  border: none;
+  color: white;
+}

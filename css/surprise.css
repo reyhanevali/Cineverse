@@ -1,0 +1,217 @@
+/* ===== SURPRISE ME ===== */
+/* ---------- Surprise Me ---------- */
+.random-movie {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 24px;
+  text-align: center;
+  background: radial-gradient(circle at center, #4b1d2b, #19191b 60%, #111112);
+  border: 1px solid var(--border);
+}
+
+.surprise-intro {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.random-movie h2 {
+  margin-bottom: 30px;
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.is-hidden {
+  display: none;
+}
+
+/* خالی بودن نتیجه جا نگیره */
+#randomResult {
+  position: relative;
+  width: 100%;
+}
+#randomResult:empty {
+  display: none;
+}
+
+/* ---------- Reel (cinema train) ---------- */
+.bubbles {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+.bubbles.is-leaving {
+  opacity: 0;
+}
+.reel-track {
+  display: flex;
+  gap: 14px;
+  flex: none;
+  will-change: transform;
+}
+.reel-card {
+  flex: none;
+  width: 160px;
+  height: 220px;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 2px solid #ffffff25;
+  box-shadow: 0 10px 30px #00000070;
+  transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.6s ease;
+}
+.reel-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.reel-track.is-done .reel-card {
+  opacity: 0.2;
+}
+.reel-track.is-done .reel-card.is-winner {
+  opacity: 1;
+  transform: scale(1.18);
+  border-color: var(--accent-light);
+  box-shadow: 0 0 40px #d77a4570;
+}
+
+
+/* ---------- Result card ---------- */
+.random-card {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 20px;
+  text-align: left;
+}
+
+.random-title {
+  font-size: clamp(20px, 2vw, 30px);
+  letter-spacing: -1px;
+  line-height: 1.1;
+}
+
+.random-meta {
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.random-overview {
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.random-poster {
+  width: 100%;
+  max-width: 150px;
+  aspect-ratio: 2 / 3;
+  justify-self: center;
+  overflow: hidden;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #31242a, #151516);
+  box-shadow: 0 30px 80px #00000080;
+  transform: rotate(3deg);
+  animation: poster-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.random-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.random-info {
+  animation: info-in 0.7s 0.3s ease backwards;
+}
+
+@keyframes poster-in {
+  from {
+    opacity: 0;
+    transform: translateX(80px) rotate(18deg) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(3deg) scale(1);
+  }
+}
+@keyframes info-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.random-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 25px;
+  animation: info-in 0.7s 0.6s ease backwards;
+}
+.random-actions .btn {
+  padding: 12px 18px;
+  font-size: 13px;
+  background-color: var(--accent);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1000px) {
+  .surprise-gallery {
+    flex-direction: column;
+  }
+  .gallery,
+  .random-movie {
+    width: 100%;
+  }
+  .random-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+}
+
+/* ---------- Buttons ---------- */
+#randomBtn,
+.random-actions .btn-primary {
+  background: var(--accent-light);
+  color: #fff;
+}
+#randomBtn:hover,
+.random-actions .btn-primary:hover {
+  background: #e68b57;
+}
+.random-actions .btn-secondary {
+  background: transparent;
+  border: 1px solid #ffffff30;
+}
+.random-actions .btn-secondary:hover {
+  background: #ffffff10;
+}
+.btn-gallery {
+  background: var(--accent-light);
+  transition: background 0.3s ease;
+}
+.btn-gallery:hover {
+  background: #e68b57;
+}
