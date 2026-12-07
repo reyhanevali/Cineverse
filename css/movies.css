@@ -1,0 +1,75 @@
+/* ===== MOVIES VIEW ===== */
+.movies-view {
+  display: none;
+  width: 90%;
+  max-width: var(--max-width);
+  margin: 40px auto;
+}
+.movies-view.active {
+  display: block;
+}
+
+.movies-genres .genre-chip {
+  flex: 0 0 auto;
+}
+.sort-select {
+  padding: 10px 14px;
+  border: 1px solid #ffffff25;
+  border-radius: 10px;
+  background: rgba(90, 92, 108, 0.534);
+  color: #c4bac1;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.movies-ctg {
+  margin-bottom: 30px;
+}
+
+.sort-select option {
+  border-radius: 15px;
+  color: #c4bfc3;
+  background-color: #161a20;
+  border: none;
+}
+.more-cell {
+  aspect-ratio: 2 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.content.show-movies .hero-slider,
+.content.show-movies .movies-section,
+.content.show-movies .surprise-gallery {
+  display: none;
+}
+
+.content.show-series .hero-slider,
+.content.show-series .movies-section,
+.content.show-series .surprise-gallery {
+  display: none;
+}
+
+/* header row: back + title + dropdowns */
+.fav-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.fav-head h2 {
+  margin: 0 10px 0 6px;
+  font-size: 32px;
+  letter-spacing: -1px;
+}
+
+/* trending + categories views */
+.content.show-trending .hero-slider,
+.content.show-trending .movies-section,
+.content.show-trending .surprise-gallery,
+.content.show-categories .hero-slider,
+.content.show-categories .movies-section,
+.content.show-categories .surprise-gallery {
+  display: none;
+}

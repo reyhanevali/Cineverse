@@ -1,0 +1,227 @@
+/* ===== HERO SLIDER ===== */
+.hero-slider {
+  position: relative;
+  overflow: hidden;
+  margin: 0.3rem 0.5rem 0.3rem 0.3rem;
+  padding: 1rem 1.5rem 1rem 1rem;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center top;
+  border-radius: 20px;
+  margin: 0.2rem auto 0 auto;
+  transition: opacity 0.35s ease;
+}
+
+.hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--bg) 0%, transparent 35%),
+    linear-gradient(
+      90deg,
+      rgba(17, 17, 18, 0.95) 0%,
+      rgba(17, 17, 18, 0.75) 45%,
+      rgba(17, 17, 18, 0.55) 100%
+    );
+  border-radius: 20px;
+}
+
+.hero {
+  position: relative;
+  z-index: 1;
+  width: 90%;
+  max-width: var(--max-width);
+  min-height: 640px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  align-items: center;
+  gap: 60px;
+  padding: 80px 0;
+}
+
+.hero-content {
+  max-width: 850px;
+}
+
+.hero-content,
+.movie-poster {
+  transition: opacity 0.35s ease, transform 0.5s ease;
+}
+
+.hero-slider.is-changing .hero-content,
+.hero-slider.is-changing .movie-poster,
+.hero-slider.is-changing .hero-bg {
+  opacity: 0;
+}
+
+.eyebrow {
+  margin-bottom: 25px;
+  color: var(--accent-light);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+.hero .hero-title {
+  font-size: clamp(40px, 5vw, 84px);
+  font-weight: 800;
+  letter-spacing: -3px;
+  line-height: 1;
+}
+
+.movie-meta {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.hero-meta {
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.hero-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 550px;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 40px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 25px;
+  border: none;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: var(--muted);
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
+.btn-primary {
+  background: var(--accent);
+  color: white;
+}
+.btn-primary:hover {
+  background: var(--accent-light);
+}
+.btn-secondary {
+  border: 1px solid #ffffff20;
+  color: var(--text);
+}
+.btn-secondary:hover {
+  background: #ffffff08;
+}
+
+/* featured poster */
+.featured-movie {
+  position: relative;
+}
+
+.movie-poster {
+  width: 100%;
+  max-width: 330px;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #31242a, #151516);
+  box-shadow: 0 30px 80px #00000080;
+  transform: rotate(3deg);
+}
+
+.featured-movie:hover .movie-poster {
+  transform: rotate(0deg) scale(1.02);
+}
+.movie-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 25px;
+  margin-left: 20px;
+}
+
+.hero-arrow,
+.genre-arrow {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #ffffff25;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.3s ease, opacity 0.3s ease;
+}
+
+.hero-arrow:hover,
+.genre-arrow:hover:not(:disabled) {
+  background: #ffffff15;
+}
+
+.genre-arrow {
+  width: 40px;
+  height: 40px;
+  font-size: 22px;
+}
+.genre-arrow:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.hero-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.hero-dot {
+  width: 8px;
+  height: 8px;
+  border: none;
+  border-radius: 100px;
+  background: #ffffff40;
+  cursor: pointer;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.hero-dot.active {
+  width: 26px;
+  background: var(--accent-light);
+}

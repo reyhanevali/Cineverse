@@ -1,0 +1,132 @@
+/* ===== PROFILE VIEW ===== */
+.profile-view {
+  display: none;
+  width: 90%;
+  max-width: var(--max-width);
+  margin: 40px auto;
+}
+
+.profile-view.active {
+  display: block;
+}
+
+.content.show-profile .hero-slider,
+.content.show-profile .movies-section,
+.content.show-profile .surprise-gallery {
+  display: none;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  margin-bottom: 24px;
+  background: rgba(22, 26, 32, 0.6);
+  border-radius: 15px;
+}
+.profile-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent-light);
+}
+.profile-info {
+  margin-right: auto;
+}
+.profile-info h3 {
+  font-size: 18px;
+  line-height: 1.2;
+}
+.profile-info p {
+  color: var(--muted);
+  font-size: 13px;
+}
+.profile-auth {
+  padding: 10px 20px;
+}
+
+.profile-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.profile-tabs {
+  display: flex;
+  gap: 8px;
+}
+.profile-tab {
+  padding: 10px 20px;
+  border: 1px solid #ffffff20;
+  border-radius: 100px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.profile-tab:hover {
+  color: var(--text);
+}
+.profile-tab.active {
+  background: var(--panel);
+  color: var(--text);
+  border-color: transparent;
+}
+
+.profile-actions {
+  display: flex;
+  gap: 8px;
+}
+.clear-btn {
+  padding: 8px 16px;
+  font-size: 12px;
+}
+
+/* ردیف افقی */
+.profile-row {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scrollbar-width: none;
+}
+.profile-row::-webkit-scrollbar {
+  display: none;
+}
+.profile-row .movie-card {
+  flex: 0 0 160px;
+}
+.profile-row .grid-message {
+  flex: 1;
+}
+
+/* حالت See all: گرید کامل */
+.profile-row.is-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  overflow: visible;
+}
+.profile-row.is-grid .movie-card {
+  flex: none;
+}
+.profile-row.is-grid .grid-message {
+  grid-column: 1 / -1;
+}
+
+.d-actions {
+  display: flex;
+  gap: 8px;
+}
+.d-watch.is-watch i {
+  color: var(--accent-light);
+}
+.d-watch.is-watch {
+  border-color: #d77a4566;
+}
+#profileBack {
+  background-color: var(--muted);
+}
